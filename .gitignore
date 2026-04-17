@@ -1,0 +1,19 @@
+# Python junk
+__pycache__/
+*.pyc
+
+# Local databases
+flipkart_cache.db
+dataset/
+
+# Environments
+.venv/
+env/
+
+# VS Code settings
+.vscode/
+
+# tokens
+*.env
+
+

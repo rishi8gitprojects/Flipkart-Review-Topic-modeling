@@ -1,0 +1,41 @@
+name: flipkart_env
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy=1.26.4
+  - pandas=2.2.2
+  - scikit-learn
+  - seaborn
+  - matplotlib
+  - pytorch
+  - torchvision
+  - torchaudio
+  - cpuonly
+  - nltk
+  - ipykernel
+  - jupyter
+  - beautifulsoup4
+  - requests
+  - pyyaml
+  - pip
+  - pip:
+      - regex
+      - textblob
+      - wordcloud
+      - tensorflow
+      - transformers
+      - tqdm
+      - selenium
+      - accelerate
+      - undetected-chromedriver
+      - webdriver-manager
+      - fastapi
+      - pydantic
+      - flask
+      - streamlit
+      - vaderSentiment
+      - openai
+      - dotenv
