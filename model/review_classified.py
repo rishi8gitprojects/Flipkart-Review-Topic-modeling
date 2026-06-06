@@ -18,7 +18,7 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 # 4. NOW you can import from the 'app' folder
-from app import getReview
+from model import getReview
 
 import os
 from dotenv import load_dotenv
@@ -33,8 +33,6 @@ def return_classified_reviews(url):
     df = df.drop_duplicates()
     positive = df[df['sentiment'] == 'Positive'][['rating', 'title', 'review']]
     negetive = df[df['sentiment'] == 'Negative'][['rating', 'title', 'review']]
-    pos = " ".join(positive['review'].values)
-    neg = " ".join(negetive['review'].values)
     return positive, negetive
 
 
@@ -65,6 +63,4 @@ def get_ai_summary(pos_reviews, neg_reviews):
         model="openai/gpt-oss-120b:groq",
         messages=messages)
 
-    return completion.choices[0].message.content
-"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"
-    
+    return completion.choices[0].message.content    

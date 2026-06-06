@@ -39,3 +39,4 @@ dependencies:
       - vaderSentiment
       - openai
       - dotenv
+      - gensim

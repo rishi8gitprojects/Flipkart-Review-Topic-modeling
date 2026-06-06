@@ -13,7 +13,7 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 # 4. NOW you can import from the 'app' folder
-from app import getReview
+from model import getReview
 
 app = Flask(__name__)
 

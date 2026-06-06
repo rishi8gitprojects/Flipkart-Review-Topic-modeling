@@ -87,7 +87,7 @@ class FlipkartDriver:
                 actions = ActionChains(self.driver)
                 actions.move_to_element(btn) \
                     .click_and_hold(btn) \
-                    .pause(0.2) \
+                    .pause(0.5) \
                     .release(btn) \
                     .perform()
                 
@@ -108,12 +108,13 @@ class FlipkartDriver:
                     if "product-reviews" in self.driver.current_url:
                         print("🚀 Page navigated in same window.")
                         return
-                    time.sleep(0.5)
+                    time.sleep(2)
                 
                 print("⚠️ Clicked, but no navigation triggered.")
 
             except Exception as e:
                 print(f"❌ Error during mouse click: {e}")
+
 
 
     def scroll_reviews(self):
@@ -136,7 +137,7 @@ class FlipkartDriver:
                 )
 
                 review_html_list.append(self.driver.page_source)
-                time.sleep(1.5)
+                time.sleep(3)
 
         except Exception as e:
             print(f"⚠️ Scrolling stopped early: {e}")
