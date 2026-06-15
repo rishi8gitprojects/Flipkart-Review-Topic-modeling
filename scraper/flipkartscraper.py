@@ -5,7 +5,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
-
+import os
 from urllib.parse import urlparse
 
 import time
@@ -24,20 +24,52 @@ class FlipkartDriver:
         self.review_html = None
 
     def get_driver(self):
-        options = uc.ChromeOptions()
-        options.add_argument("--start-maximized")
-        options.add_argument("--disable-blink-features=AutomationControlled")
-        options.add_argument('--disable-gpu')
-        options.add_argument('--window-size=1920,1080')
-        
-        # Note: Headless is NOT added here, so it will be visible.
-        options.add_argument(
-            "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/120.0 Safari/537.36"
-        )
+            options = uc.ChromeOptions()
+            
+            # --- DYNAMIC PATH LOGIC ---
+            # 1. Get the directory of the current script
+            current_dir = os.path.dirname(os.path.abspath(__file__))
+            
+            # 2. Move up to the project root 
+            # (Assuming this file is in a subfolder like 'model/'. If it is in the root, remove os.path.dirname)
+            project_root = os.path.dirname(current_dir) 
+            
+            # 3. Determine the OS and set the correct binary path
+            if os.name == 'nt':  
+                # Local Windows environment
+                custom_chrome_path = os.path.join(project_root, "chrome_isolated", "chrome.exe")
+            else:  
+                # Hugging Face / Linux environment (installed via packages.txt)
+                custom_chrome_path = "/usr/bin/chromium"
+                
+            # 4. Apply the binary location to options if the file exists
+            if os.path.exists(custom_chrome_path):
+                options.binary_location = custom_chrome_path
+            # --------------------------
 
-        return uc.Chrome(options=options, version_main=148, headless=True)
+            # Base user arguments
+            options.add_argument("--start-maximized")
+            options.add_argument("--disable-blink-features=AutomationControlled")
+            options.add_argument('--disable-gpu')
+            options.add_argument('--window-size=1920,1080')
+            
+            # CRITICAL Server Deployment Arguments (Prevents crashes on Hugging Face)
+            options.add_argument('--no-sandbox')
+            options.add_argument('--disable-dev-shm-usage')
+            
+            options.add_argument(
+                "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/120.0 Safari/537.36"
+            )
+
+            # Initialize and return the driver
+            return uc.Chrome(
+                options=options, 
+                version_main=148, 
+                headless=True,
+                use_subprocess=True  # Helps clean up lingering processes on cloud servers
+            )
         
     def open_product(self, url):
         try:
