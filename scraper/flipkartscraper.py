@@ -37,7 +37,7 @@ class FlipkartDriver:
             "Chrome/120.0 Safari/537.36"
         )
 
-        return uc.Chrome(options=options, version_main=147, headless=True)
+        return uc.Chrome(options=options, version_main=148, headless=True)
         
     def open_product(self, url):
         try:
